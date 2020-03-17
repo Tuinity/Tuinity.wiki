@@ -10,6 +10,12 @@ Don't touch this.
 
 The maximum number of chunks each player can have queued to load in their view distance (includes no-tick view distance).
 
+### target-chunk-sends-per-player-per-second
+#### Default: 40.0
+
+The target rate to send chunks at for each player. So by default each player is targeted to receive 40 chunks per second.
+
+For servers with high playercounts, or players with bad networking, it's recommended to lower this value.
 
 ## Per world settings
 
