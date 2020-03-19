@@ -5,11 +5,6 @@
 ### config-version-please-do-not-modify-me
 Don't touch this.
 
-### max-pending-chunk-tickets-per-player
-#### Default: 5
-
-The maximum number of chunks each player can have queued to load in their view distance (includes no-tick view distance).
-
 ### target-chunk-sends-per-player-per-second
 #### Default: 40.0
 
