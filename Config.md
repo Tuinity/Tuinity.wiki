@@ -14,7 +14,7 @@ For servers with high playercounts, or players with bad networking, it's recomme
 
 ## Per world settings
 
-### Each world has its own section in the config.
+### Config keys are generated only for the default world settings (world-settings.default). World specific sections are generated, but are left empty - if you want to override the setting for a specific world, copy the setting from the default settings to the specific world section.
 
 ### no-tick-view-distance
 #### Default: -1
