@@ -1,3 +1,4 @@
+# tuinity.yml
 ### To quickly find an option here simply ctrl-f its key from the config.
 
 ## Global settings
@@ -11,6 +12,11 @@ Don't touch this.
 The target rate to send chunks at for each player. So by default each player is targeted to receive 40 chunks per second.
 
 For servers with high playercounts, or players with bad networking, it's recommended to lower this value.
+
+### delay-chunkunloads-by
+#### Default: 10
+
+Delays chunk unloads by the specified time (in seconds).
 
 ## Per world settings
 
