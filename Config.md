@@ -33,12 +33,15 @@ A no-tick view distance of 15 with a regular view distance of 10 would mean 10 c
 ### optimized-tracker
 #### Default: true
 
-Enables an optimised tracking method for determining which entities to send to players. The ranges are by square radius (i.e view distance) than block range. This option is incompatible with plugins like EntityTrackerFixer but also removes the need for them entirely.
-
-Range type is configurable from spigot.yml, and is
-automatically converted to an untrack/track range. Specifically,
-
-untrack range = max(1, ceil(spigot range / 16.0)) (in chunks)
-track range = untrack range - 1 (in chunks)
+Enables an optimised tracking method for determining which entities to send to players. The ranges are by chunk rather than block range. This option is incompatible with plugins like EntityTrackerFixer but also removes the need for them entirely.
 
 Players and the ender dragon are exempt from this optimisation.
+### optimized-tracker-track-range
+#### Default: -1
+
+The range in a square radius (like view distance, in chunks) where entities are sent to the player. After an entity is sent to the player it is updated until it leaves the untrack range. -1 means the value is configured automatically from spigot.yml (exactly the same value picked for untrack range).
+
+### optimized-tracker-untrack-range
+#### Default: -1
+
+Once a tracked entity leaves this range (square radius like view distance, in chunks) it is removed from view from the player. -1 means this value is configured to the highest tracker range (converted to chunk range) from spigot.yml.
