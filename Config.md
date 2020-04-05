@@ -29,3 +29,7 @@ A view distance where chunks load and send to the client, but they and the entit
 Regular server view distance can be configured per world via spigot.yml.
 
 A no-tick view distance of 15 with a regular view distance of 10 would mean 10 chunks away from the player can tick, and then the remaining 5 will not.
+
+### spawn-limits
+
+Identical to bukkit.yml except these are per world. All values default to -1, indicating that bukkit.yml's values should be used.
