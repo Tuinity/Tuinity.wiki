@@ -33,3 +33,8 @@ A no-tick view distance of 15 with a regular view distance of 10 would mean 10 c
 ### spawn-limits
 
 Identical to bukkit.yml except these are per world. All values default to -1, indicating that bukkit.yml's values should be used.
+
+### max-pending-chunk-loads
+#### Default: 1
+
+Determines the maximum number of chunks that all players can have to be loaded. This value affects all chunks players want to load. Effectively, this determines the maximum number of chunks a world can have to be loading for players.
