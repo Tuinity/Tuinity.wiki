@@ -14,7 +14,7 @@ The target rate to send chunks at for each player. So by default each player is 
 For servers with high playercounts, or players with bad networking, it's recommended to lower this value.
 
 ### delay-chunkunloads-by
-#### Default: 10
+#### Default: 1
 
 Delays chunk unloads by the specified time (in seconds).
 
