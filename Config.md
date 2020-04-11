@@ -37,4 +37,4 @@ Identical to bukkit.yml except these are per world. All values default to -1, in
 ### max-pending-chunk-loads
 #### Default: 1
 
-Determines the maximum number of chunks that all players can have to be loaded. This value affects all chunks players want to load. Effectively, this determines the maximum number of chunks a world can have to be loading for players.
+Determines the maximum number of chunks that all players can have to be loading. This value affects all chunks players want to load. Effectively, this determines the maximum number of chunks a world can have to be loading for players.
