@@ -18,6 +18,11 @@ For servers with high playercounts, or players with bad networking, it's recomme
 
 Delays chunk unloads by the specified time (in seconds).
 
+### lag-compensate-block-breaking
+#### Default: true
+
+Option to determine whether block breaking is impacted by TPS. In vanilla, block breaking is determined by server TPS - if the TPS is lower, then block breaking takes longer. However, the client thinks block breaking proceeds at 20tps, so this can cause disagreements with the server on whether a block was broken or not. Lag compensation fixes this by moving the server's checks to use time rather than ticks.
+
 ## Per world settings
 
 ### Config keys are generated only for the default world settings (world-settings.default). World specific sections are generated, but are left empty - if you want to override the setting for a specific world, copy the setting from the default settings to the specific world section.
@@ -29,11 +34,6 @@ A view distance where chunks load and send to the client, but they and the entit
 Regular server view distance can be configured per world via spigot.yml.
 
 A no-tick view distance of 15 with a regular view distance of 10 would mean 10 chunks away from the player can tick, and then the remaining 5 will not.
-
-### lag-compensate-block-breaking
-#### Default: true
-
-Option to determine whether block breaking is impacted by TPS. In vanilla, block breaking is determined by server TPS - if the TPS is lower, then block breaking takes longer. However, the client thinks block breaking proceeds at 20tps, so this can cause disagreements with the server on whether a block was broken or not. Lag compensation fixes this by moving the server's checks to use time rather than ticks.
 
 ### spawn-limits
 
