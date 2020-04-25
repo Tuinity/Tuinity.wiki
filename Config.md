@@ -23,6 +23,11 @@ Delays chunk unloads by the specified time (in seconds).
 
 Option to determine whether block breaking is impacted by TPS. In vanilla, block breaking is determined by server TPS - if the TPS is lower, then block breaking takes longer. However, the client thinks block breaking proceeds at 20tps, so this can cause disagreements with the server on whether a block was broken or not. Lag compensation fixes this by moving the server's checks to use time rather than ticks.
 
+### max-pending-chunk-loads-per-player
+#### Default: 1
+
+Determines the maximum number of chunks that each player can have queued to load. This value affects all chunks players want to load (whether the chunk is generated or not).
+
 ## Per world settings
 
 ### Config keys are generated only for the default world settings (world-settings.default). World specific sections are generated, but are left empty - if you want to override the setting for a specific world, copy the setting from the default settings to the specific world section.
@@ -38,8 +43,3 @@ A no-tick view distance of 15 with a regular view distance of 10 would mean 10 c
 ### spawn-limits
 
 Identical to bukkit.yml except these are per world. All values default to -1, indicating that bukkit.yml's values should be used.
-
-### max-pending-chunk-loads
-#### Default: 1
-
-Determines the maximum number of chunks that all players can have to be loading. This value affects all chunks players want to load. Effectively, this determines the maximum number of chunks a world can have to be loading for players.
