@@ -6,13 +6,6 @@
 ### config-version-please-do-not-modify-me
 Don't touch this.
 
-### target-chunk-sends-per-player-per-second
-#### Default: 40.0
-
-The target rate to send chunks at for each player. So by default each player is targeted to receive 40 chunks per second.
-
-For servers with high playercounts, or players with bad networking, it's recommended to lower this value.
-
 ### delay-chunkunloads-by
 #### Default: 1
 
@@ -22,11 +15,6 @@ Delays chunk unloads by the specified time (in seconds).
 #### Default: true
 
 Option to determine whether block breaking is impacted by TPS. In vanilla, block breaking is determined by server TPS - if the TPS is lower, then block breaking takes longer. However, the client thinks block breaking proceeds at 20tps, so this can cause disagreements with the server on whether a block was broken or not. Lag compensation fixes this by moving the server's checks to use time rather than ticks.
-
-### max-pending-chunk-loads-per-player
-#### Default: 1
-
-Determines the maximum number of chunks that each player can have queued to load. This value affects all chunks players want to load (whether the chunk is generated or not).
 
 ## Per world settings
 
