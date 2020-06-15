@@ -19,7 +19,7 @@ Option to determine whether block breaking is impacted by TPS. In vanilla, block
 ### pistons-can-push-tile-entities
 #### Default: false
 
-Allows pistons to push/pull tile entities. By default, this is disabled as it will affect some expected piston mechanics.
+Allows pistons to push/pull tile entities. By default, this is disabled as it will affect some expected piston mechanics and break some plugins.
 
 Video demonstration: https://www.youtube.com/watch?v=Q0dYMtZ-a5c
 
