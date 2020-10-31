@@ -16,6 +16,32 @@ Delays chunk unloads by the specified time (in seconds).
 
 Option to determine whether block breaking is impacted by TPS. In vanilla, block breaking is determined by server TPS - if the TPS is lower, then block breaking takes longer. However, the client thinks block breaking proceeds at 20tps, so this can cause disagreements with the server on whether a block was broken or not. Lag compensation fixes this by moving the server's checks to use time rather than ticks.
 
+### packet-limiter
+#### Default:
+```
+packet-limiter:
+  kick-message: '&cSent too many packets'
+  limits:
+    all:
+      interval: 7.0
+      max-packet-rate: 500.0
+    PacketPlayInAutoRecipe:
+      interval: 4.0
+      max-packet-rate: 5.0
+      action: DROP
+```
+
+The `all` section refers to all incoming packets. This section cannot have
+an `action` defined, it is always set to kick the player when the limit is violated.
+If `interval` or `max-packet-rate` is less-than 0, the limit is disabled.
+
+Specific packet limits have the section name as the packet's name. These can be obtained from timings.
+Each specific limit can be set with an action to DROP packets above the limit or to KICK the player. 
+If the action setting is missing, then it defaults to KICK. 
+If `interval` or `max-packet-rate` is less-than 0, the limit is disabled.
+
+PacketPlayInAutoRecipe is in the default config due to how expensive the packet handling is for this packet - this config option effectively patches the auto recipe server crash exploit.
+
 ## Per world settings
 
 ### Config keys are generated only for the default world settings (world-settings.default). World specific sections are generated, but are left empty - if you want to override the setting for a specific world, copy the setting from the default settings to the specific world section.
