@@ -16,13 +16,6 @@ Delays chunk unloads by the specified time (in seconds).
 
 Option to determine whether block breaking is impacted by TPS. In vanilla, block breaking is determined by server TPS - if the TPS is lower, then block breaking takes longer. However, the client thinks block breaking proceeds at 20tps, so this can cause disagreements with the server on whether a block was broken or not. Lag compensation fixes this by moving the server's checks to use time rather than ticks.
 
-### pistons-can-push-tile-entities
-#### Default: false
-
-Allows pistons to push/pull tile entities. By default, this is disabled as it will affect some expected piston mechanics and break some plugins.
-
-Video demonstration: https://www.youtube.com/watch?v=Q0dYMtZ-a5c
-
 ## Per world settings
 
 ### Config keys are generated only for the default world settings (world-settings.default). World specific sections are generated, but are left empty - if you want to override the setting for a specific world, copy the setting from the default settings to the specific world section.
