@@ -7,7 +7,7 @@
 Don't touch this.
 
 ### delay-chunkunloads-by
-#### Default: 1
+#### Default: 5
 
 Delays chunk unloads by the specified time (in seconds).
 
