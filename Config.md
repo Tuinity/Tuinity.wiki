@@ -42,6 +42,12 @@ If `interval` or `max-packet-rate` is less-than 0, the limit is disabled.
 
 PacketPlayInAutoRecipe is in the default config due to how expensive the packet handling is for this packet - this config option effectively patches the auto recipe server crash exploit.
 
+### use-new-light-engine
+#### Default: true
+
+Option to use the [Starlight](https://github.com/Spottedleaf/Starlight) light engine. 
+Disabling it can be useful for debugging purposes or for compatibility with some plugins that might expect the Vanilla light engine.
+
 ## Per world settings
 
 ### Config keys are generated only for the default world settings (world-settings.default). World specific sections are generated, but are left empty - if you want to override the setting for a specific world, copy the setting from the default settings to the specific world section.
