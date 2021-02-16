@@ -48,6 +48,11 @@ PacketPlayInAutoRecipe is in the default config due to how expensive the packet 
 Option to use the [Starlight](https://github.com/Spottedleaf/Starlight) light engine. 
 Disabling it can be useful for debugging purposes or for compatibility with some plugins that might expect the Vanilla light engine.
 
+### send-full-pos-for-hard-colliding-entities
+#### Default: true
+
+Some collisions, namely those with Boats and Minecarts, are subject to client/server desync. For example, sometimes while standing on a boat the player will be constantly teleported around. A lot of these problems can be solved by sending the precise entity location to clients, which is what this option does when enabled. There can be some rare cases where the bandwidth tradeoff is not worth it, so only then should you set this to false.
+
 ## Per world settings
 
 ### Config keys are generated only for the default world settings (world-settings.default). World specific sections are generated, but are left empty - if you want to override the setting for a specific world, copy the setting from the default settings to the specific world section.
