@@ -53,6 +53,43 @@ Disabling it can be useful for debugging purposes or for compatibility with some
 
 Some collisions, namely those with Boats and Minecarts, are subject to client/server desync. For example, sometimes while standing on a boat the player will be constantly teleported around. A lot of these problems can be solved by sending the precise entity location to clients, which is what this option does when enabled. There can be some rare cases where the bandwidth tradeoff is not worth it, so only then should you set this to false.
 
+### player-chunks.min-load-radius
+#### Default 2
+
+The radius of chunks to try and load around a player un-throttled. Basically, this radius is not affected by the `max-concurrent-loads` setting.
+
+### player-chunks.max-concurrent-sends
+#### Default: 15.0
+
+The maximum number of chunks the server can have queued in the packet I/O threads. A higher value is going to ensure chunks are being sent at very low tps, however a lower value will reduce ping impact from chunks (it will not eliminate it).
+If this value is negative, then it is scaled with players. i.e -15 at 20 players = 15*20
+
+### player-chunks.max-concurrent-loads
+#### Default: -6
+
+The maximum number of chunks the server can have queued to load or generate. A higher value will keep chunks loading, and a lower value will improve chunk loading response when flying around. If this value is negative, then it is scaled with players. i.e -6 at 20 players = 6*20
+
+### player-chunks.autoconfig-send-distance
+#### Default: true
+
+Whether to automatically configure the sending view distance for players based on their client view distance. For example, if the server has a view distance of 10 and a client has a view distance of 5, the server will only send enough chunks to fill up the 5 view distance.
+
+### player-chunks.enable-mc162253-workaround
+#### Default: true
+
+Enables the workaround for https://bugs.mojang.com/browse/MC-162253. The workaround sends a lot more lighting data with each packet, so in some cases it might cause problems for people. However you should carefully look at server bandwidth to determine whether this is a problem, and look at reducing things like `target-chunk-send-rate` first - most players do not appear to have client side mods like phosphor or starlight that fix mc162253.
+
+### player-chunks.target-chunk-send-rate
+#### Default: 1620
+
+The target chunk send rate. The server wont exceed this rate when sending chunks to players. This option is mainly going to affect peak bandwidth. 
+If this value is negative, then it is scaled with players. i.e -100 at 20 players = 100*20
+
+### player-chunks.enable-frustum-priority
+#### Default: false
+
+Whether to try and load chunks first in the player's viewing frustum (where they're looking) before other chunks in their view distance radius. This option is disabled by default because the client does not like this happening at all, and can cause weird problems where chunks don't appear to load in client side.
+
 ## Per world settings
 
 ### Config keys are generated only for the default world settings (world-settings.default). World specific sections are generated, but are left empty - if you want to override the setting for a specific world, copy the setting from the default settings to the specific world section.
