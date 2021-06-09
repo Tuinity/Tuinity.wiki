@@ -95,5 +95,6 @@ Whether to try and load chunks first in the player's viewing frustum (where they
 ### Config keys are generated only for the default world settings (world-settings.default). World specific sections are generated, but are left empty - if you want to override the setting for a specific world, copy the setting from the default settings to the specific world section.
 
 ### spawn-limits
+#### Default: These are no longer generated in the tuinity.yml, as paper has per-world limits now in its paper.yml. However to accommodate legacy configs, they are still read from config. The values, if present, will take precedence over paper.yml.
 
 Identical to bukkit.yml except these are per world. All values default to -1, indicating that bukkit.yml's values should be used.
